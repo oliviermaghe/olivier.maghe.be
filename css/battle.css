@@ -259,6 +259,54 @@ body.page-battle {
   background: rgba(253, 222, 1, 0.14);
 }
 
+/* Lien vers la vidéo de la top solution (chaîne @CSSbattleTopSolution) */
+.battle-top {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.battle-top:hover,
+.battle-top:focus-visible {
+  border-color: rgba(253, 222, 1, 0.45);
+  background: rgba(253, 222, 1, 0.08);
+}
+
+.battle-top__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #111;
+  font-size: 0.7rem;
+  padding-left: 0.12rem;
+}
+
+.battle-top__text {
+  display: grid;
+  min-width: 0;
+}
+
+.battle-top__label {
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.battle-top__detail {
+  font-size: 0.72rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
 /* —— Archive —— */
 .battle-archive {
   margin-top: 2rem;

@@ -20,9 +20,14 @@
     return window.OMI18n ? window.OMI18n.t(key, lang()) : key;
   }
 
+  // Vidéos des top solutions, publiées par l'app cssbattle-topvideo dans le même dépôt.
+  // Clé : identifiant du défi (challengeId des submission.json).
+  const topVideosUrl = `https://raw.githubusercontent.com/${repoOwner}/${repoName}/main/top-videos.json`;
+
   const state = {
     currentSubmissions: null,
     archiveGroups: [],
+    topVideos: {},
   };
 
   async function fetchJson(url) {
@@ -107,8 +112,49 @@
     }
     body.appendChild(links);
 
+    const top = submission?.challengeId ? state.topVideos[submission.challengeId] : null;
+    if (top?.url) body.appendChild(createTopLink(top));
+
     card.append(image, body);
     return card;
+  }
+
+  function createTopLink(top) {
+    const link = document.createElement("a");
+    link.className = "battle-top";
+    link.href = top.url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.title = top.title || t("cssbattle.topSolution");
+
+    const icon = document.createElement("span");
+    icon.className = "battle-top__icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = "▶";
+
+    const text = document.createElement("span");
+    text.className = "battle-top__text";
+    const label = document.createElement("span");
+    label.className = "battle-top__label";
+    label.textContent = t("cssbattle.topSolution");
+    const detail = document.createElement("span");
+    detail.className = "battle-top__detail";
+    detail.textContent = t("cssbattle.topDetail")
+      .replace("{chars}", top.chars ?? "—")
+      .replace("{author}", top.author || "—");
+    text.append(label, detail);
+
+    link.append(icon, text);
+    return link;
+  }
+
+  async function loadTopVideos() {
+    try {
+      const data = await fetchJson(topVideosUrl);
+      state.topVideos = data?.videos || {};
+    } catch (error) {
+      console.warn("Top solutions indisponibles", error.message); // la page reste utilisable sans
+    }
   }
 
   function setStatus(message, isError = false) {
@@ -206,6 +252,7 @@
     try {
       setStatus(t("cssbattle.loading"));
 
+      const topVideosLoaded = loadTopVideos();
       const contents = await fetchJson(apiBase);
       const directories = contents
         .filter((item) => item.type === "dir")
@@ -222,7 +269,7 @@
       const currentDirs = directories.filter((name) => name.startsWith(currentMonthPrefix));
       const archiveDirs = directories.filter((name) => !name.startsWith(currentMonthPrefix));
 
-      state.currentSubmissions = await loadSubmissions(currentDirs);
+      [state.currentSubmissions] = await Promise.all([loadSubmissions(currentDirs), topVideosLoaded]);
       renderCards(state.currentSubmissions, galleryEl);
 
       state.archiveGroups = Array.from(groupByMonth(archiveDirs), ([monthPrefix, dirs]) => ({

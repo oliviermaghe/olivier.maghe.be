@@ -134,6 +134,8 @@
       "cssbattle.chars": "Caractères",
       "cssbattle.github": "Dossier GitHub",
       "cssbattle.viewChallenge": "Tente le défi",
+      "cssbattle.topSolution": "Top solution",
+      "cssbattle.topDetail": "{chars} car. par {author}",
       "cssbattle.dateLocale": "fr-FR",
     },
     en: {
@@ -270,6 +272,8 @@
       "cssbattle.chars": "Chars",
       "cssbattle.github": "GitHub folder",
       "cssbattle.viewChallenge": "Try the challenge",
+      "cssbattle.topSolution": "Top solution",
+      "cssbattle.topDetail": "{chars} chars by {author}",
       "cssbattle.dateLocale": "en-US",
     },
   };
