@@ -36,7 +36,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-u
 .lang{background:transparent;color:var(--mute);border:1px solid rgba(255,241,227,.3);border-radius:99px;padding:8px 14px;font:600 14px Rubik,sans-serif;cursor:pointer;min-height:40px}
 .lang:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 h1{font:400 clamp(34px,7vw,64px)/1.02 'Bowlby One',Impact,sans-serif;margin:6px 0 8px;text-align:center;text-wrap:balance;color:var(--gold);text-shadow:0 3px 0 #6b3d05,0 10px 30px rgba(0,0,0,.5)}
-.how{margin:0 0 clamp(16px,3vw,28px);text-align:center;color:var(--mute);max-width:34em;text-wrap:balance}
+.how{margin:0 0 clamp(16px,3vw,28px);text-align:center;color:var(--mute);text-wrap:balance}
+@media (min-width:720px){.how{white-space:nowrap}}
 .how b{color:var(--ink)}
 .drumwrap{position:relative;width:min(78vw,380px,48vh);aspect-ratio:1;margin-bottom:22px}
 .drum{position:absolute;inset:0;border-radius:50%;border:0;cursor:pointer;touch-action:manipulation;user-select:none;
