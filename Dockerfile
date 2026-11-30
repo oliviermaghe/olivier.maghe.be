@@ -9,7 +9,6 @@ COPY index.html radio.html web.html projets.html css-battle.html /usr/share/ngin
 COPY css /usr/share/nginx/html/css
 COPY js /usr/share/nginx/html/js
 COPY images /usr/share/nginx/html/images
-COPY alwaysclick /usr/share/nginx/html/alwaysclick
 
 EXPOSE 80
 
