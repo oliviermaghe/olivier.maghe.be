@@ -34,3 +34,11 @@ services:
       - "traefik.http.middlewares.cssbattle-redirect.redirectregex.regex=^https://cssbattle\\..*"
       - "traefik.http.middlewares.cssbattle-redirect.redirectregex.replacement=https://oliviermaghe.com/css-battle.html"
       - "traefik.http.middlewares.cssbattle-redirect.redirectregex.permanent=true"
+
+      # Jeu "I Will Always Click You" : sous-domaine de test, servi depuis /alwaysclick/
+      - "traefik.http.routers.alwaysclick.rule=Host(`always.oliviermaghe.com`)"
+      - "traefik.http.routers.alwaysclick.entrypoints=websecure"
+      - "traefik.http.routers.alwaysclick.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.alwaysclick.service=oliviermaghe"
+      - "traefik.http.routers.alwaysclick.middlewares=alwaysclick-prefix"
+      - "traefik.http.middlewares.alwaysclick-prefix.addprefix.prefix=/alwaysclick"

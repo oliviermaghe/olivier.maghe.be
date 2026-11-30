@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Will Always Click You</title>
+<meta name="description" content="Wait for the big drum. Hit it at the exact moment. One shot.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://always.oliviermaghe.com/">
+<meta property="og:title" content="I Will Always Click You 🥁 Can you beat my score?">
+<meta property="og:description" content="Wait for the big drum. Hit it at the exact moment. One shot only.">
+<!-- Add once the site is online (absolute URL, 1200×630):
+<meta property="og:image" content="https://YOUR-DOMAIN/share.jpg"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a stage show, playful and theatrical, one shot, one drum.
+   IDEA: a velvet stage under one spotlight with a single giant drum.
+   PICTURE: the drum head itself is the button, huge, centre stage.
+   COLOUR and TYPE: crimson velvet, warm spotlight, brass gold, cream ink; Bowlby One + Rubik.
+   LAYOUT: title, drum, controls row, result card; stacks on phones. */
+:root{color-scheme:dark;--bg:#24060f;--velvet:#5a0c22;--gold:#f0c04f;--gold2:#a5741a;--ink:#fff1e3;--mute:#e7bfae;--pink:#ff4f7e;--ok:#7be0a6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:clamp(18px,3vw,40px) 16px 28px;
+ background:
+  radial-gradient(ellipse 55% 60% at 50% 38%,rgba(255,214,150,.22),transparent 70%),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 18px,rgba(255,255,255,.025) 18px 38px,rgba(0,0,0,.16) 38px 56px),
+  linear-gradient(var(--velvet),var(--bg) 85%)}
+.top{width:100%;max-width:900px;display:flex;justify-content:flex-end}
+.lang{background:transparent;color:var(--mute);border:1px solid rgba(255,241,227,.3);border-radius:99px;padding:8px 14px;font:600 14px Rubik,sans-serif;cursor:pointer;min-height:40px}
+.lang:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1{font:400 clamp(34px,7vw,64px)/1.02 'Bowlby One',Impact,sans-serif;margin:6px 0 8px;text-align:center;text-wrap:balance;color:var(--gold);text-shadow:0 3px 0 #6b3d05,0 10px 30px rgba(0,0,0,.5)}
+.how{margin:0 0 clamp(16px,3vw,28px);text-align:center;color:var(--mute);max-width:34em;text-wrap:balance}
+.how b{color:var(--ink)}
+.drumwrap{position:relative;width:min(78vw,380px,48vh);aspect-ratio:1;margin-bottom:22px}
+.drum{position:absolute;inset:0;border-radius:50%;border:0;cursor:pointer;touch-action:manipulation;user-select:none;
+ background:
+  radial-gradient(circle closest-side,#fbf3e2 0 50%,#ecdcbc 74%,#cdb184 84%,transparent 84.5%),
+  repeating-conic-gradient(from 0deg,#5a3a0c 0 3deg,transparent 3deg 36deg),
+  radial-gradient(circle closest-side,transparent 85%,#ffe08a 86%,var(--gold) 89%,var(--gold2) 95%,#3a2306 99%,transparent 100%);
+ box-shadow:0 26px 50px rgba(0,0,0,.55),inset 0 -8px 18px rgba(0,0,0,.25);
+ transition:transform .06s ease-out;display:grid;place-items:center}
+.drum span{font:400 clamp(22px,5vw,34px) 'Bowlby One',sans-serif;color:#6a1a2c;letter-spacing:.02em;pointer-events:none}
+.drum.hit{transform:scale(.94)}
+.drum[disabled]{cursor:default}
+.ring{position:absolute;inset:0;border-radius:50%;border:4px solid var(--gold);opacity:0;pointer-events:none}
+.ring.go{animation:ring .5s ease-out}
+@keyframes ring{from{transform:scale(.9);opacity:.9}to{transform:scale(1.35);opacity:0}}
+.controls{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.btn{min-height:60px;padding:0 30px;border-radius:99px;border:0;font:800 20px Rubik,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:10px;touch-action:manipulation}
+.play{background:var(--pink);color:#fff;box-shadow:0 8px 0 #9d1c40,0 14px 24px rgba(0,0,0,.4)}
+.play:active{transform:translateY(4px);box-shadow:0 4px 0 #9d1c40}
+.play[disabled]{opacity:.55;cursor:default}
+.reset{background:rgba(255,241,227,.12);color:var(--ink);border:2px solid rgba(255,241,227,.35)}
+.eq{display:inline-flex;gap:3px;height:18px;align-items:flex-end}
+.eq i{width:4px;background:#fff;border-radius:2px;height:30%}
+.playing .eq i{animation:eq .6s ease-in-out infinite alternate}
+.playing .eq i:nth-child(2){animation-delay:.15s}.playing .eq i:nth-child(3){animation-delay:.3s}
+@keyframes eq{from{height:20%}to{height:100%}}
+.status{min-height:1.5em;color:var(--mute);margin:0 0 14px;text-align:center}
+.card{width:100%;max-width:520px;background:rgba(20,3,8,.72);border:1px solid rgba(240,192,79,.35);border-radius:22px;padding:22px clamp(18px,4vw,28px);text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.card[hidden]{display:none}
+.score{font:400 clamp(64px,16vw,104px)/1 'Bowlby One',sans-serif;color:var(--gold)}
+.score small{font-size:.32em;color:var(--mute)}
+.verdict{font:800 24px/1.2 Rubik,sans-serif;margin:8px 0 4px}
+.diff{color:var(--mute);margin:0 0 16px;white-space:nowrap}
+.gauge{position:relative;height:38px;margin:4px 6px 6px}
+.gauge .bar{position:absolute;left:0;right:0;top:15px;height:8px;border-radius:4px;background:linear-gradient(90deg,#4a1220,#c7465f 35%,var(--ok) 50%,#c7465f 65%,#4a1220)}
+.gauge .mid{position:absolute;left:50%;top:6px;width:2px;height:26px;background:var(--ink);transform:translateX(-1px)}
+.gauge .mark{position:absolute;top:2px;width:20px;height:34px;margin-left:-10px;border-radius:10px;background:var(--gold);box-shadow:0 0 0 3px #24060f;transition:left .5s cubic-bezier(.2,1.4,.4,1)}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:0 0 16px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.small{min-height:44px;padding:0 18px;border-radius:99px;font:600 15px Rubik,sans-serif;background:transparent;color:var(--ink);border:1px solid rgba(255,241,227,.4);cursor:pointer}
+.fb{background:#1877f2;border-color:#1877f2;color:#fff;font-weight:800}
+.challenge{margin:0 0 10px;padding:8px 18px;border-radius:99px;background:rgba(240,192,79,.15);border:1px solid rgba(240,192,79,.5);color:var(--ink);text-align:center}
+.challenge[hidden],.beat[hidden]{display:none}
+.challenge b{color:var(--gold)}
+.beat{margin:0 0 14px;font-weight:600;color:var(--gold)}
+.best{margin:14px 0 0;font-size:14px;color:var(--mute)}
+footer{margin-top:auto;padding-top:26px;font-size:13px;color:rgba(255,241,227,.55);text-align:center}
+.flash{animation:flash .5s ease-out}
+@keyframes flash{from{background-color:rgba(255,220,160,.25)}to{background-color:transparent}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="top"><button class="lang" id="lang" type="button">FR</button></div>
+  <h1>I Will Always Click You</h1>
+  <p class="challenge" id="challenge" hidden></p>
+  <p class="how" id="how"></p>
+
+  <div class="drumwrap">
+    <button class="drum" id="drum" type="button" aria-label="Drum"><span id="drumTxt">BOOM</span></button>
+    <div class="ring" id="ring"></div>
+  </div>
+
+  <div class="controls">
+    <button class="btn play" id="play" type="button"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="playTxt"></span></button>
+    <button class="btn reset" id="reset" type="button"><span id="resetTxt"></span></button>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+
+  <section class="card" id="card" hidden aria-live="polite">
+    <div class="score" id="score">0<small>/100</small></div>
+    <div class="verdict" id="verdict"></div>
+    <p class="diff" id="diff"></p>
+    <div class="gauge" aria-hidden="true"><div class="bar"></div><div class="mid"></div><div class="mark" id="mark" style="left:50%"></div></div>
+    <div class="scale"><span id="early"></span><span>0</span><span id="late"></span></div>
+    <p class="beat" id="beat" hidden></p>
+    <div class="row">
+      <button class="small fb" id="fb" type="button"></button>
+      <button class="small" id="copy" type="button"></button>
+      <button class="small" id="again" type="button"></button>
+    </div>
+    <p class="best" id="best"></p>
+  </section>
+
+  <footer id="foot"></footer>
+</main>
+
+<script>
+{
+const TARGET = 12.05;      // seconds: the exact moment of the drum hit
+const RANGE = 0.5;         // gauge goes from -0.5 s to +0.5 s
+const AUDIO_URL = 'alwaysloveyou.mp3';
+
+const T = {
+ en:{how:'Press <b>Play</b>. Wait for the big drum. <b>Hit it</b> at the exact moment. One shot only.',
+  play:'Play',playing:'Listening…',reset:'Reset',loading:'Loading the song…',ready:'Ready when you are.',
+  listen:'Shhh… wait for it…',missed:'The drum came and went. Try again!',err:'Could not load the song.',
+  early:'early',late:'late',exact:'dead on',ms:'ms',copy:'Copy my score',copied:'Copied!',again:'Try again',
+  best:'Your best',none:'',foot:'Space bar works too. Headphones recommended.',
+  v:['PERFECT HIT!','Goosebumps.','So close!','Almost…','Too eager!','Asleep at the drum…','Missed it.'],
+  fb:'Share on Facebook',fbHint:'Text copied: paste it into your Facebook post!',
+  challenge:s=>`A friend scored <b>${s}/100</b>. Can you beat it?`,
+  beat:s=>`You beat your friend (${s}/100)! Send it back to them 😈`,
+  lost:s=>`Your friend still leads with ${s}/100…`,
+  share:(s,ms,w,u)=>`I hit the drum ${ms} ms ${w} and scored ${s}/100 on I Will Always Click You 🥁 Think you can beat me? ${u}`},
+ fr:{how:'Appuie sur <b>Play</b>. Attends le gros coup de batterie. <b>Tape</b> pile au bon moment. Un seul essai.',
+  play:'Play',playing:'Écoute…',reset:'Reset',loading:'Chargement de la chanson…',ready:'À toi de jouer.',
+  listen:'Chut… attends-le…',missed:'Le coup de batterie est passé. Réessaie !',err:'Impossible de charger la chanson.',
+  early:'trop tôt',late:'trop tard',exact:'pile',ms:'ms',copy:'Copier mon score',copied:'Copié !',again:'Rejouer',
+  best:'Ton record',none:'',foot:'La barre d’espace marche aussi. Avec un casque, c’est mieux.',
+  v:['PARFAIT !','Des frissons.','Si près !','Presque…','Trop pressé !','Endormi sur la batterie…','Raté.'],
+  fb:'Partager sur Facebook',fbHint:'Texte copié : colle-le dans ton post Facebook !',
+  challenge:s=>`Un·e ami·e a fait <b>${s}/100</b>. Tu fais mieux ?`,
+  beat:s=>`Tu as battu ton ami·e (${s}/100) ! Renvoie-lui le défi 😈`,
+  lost:s=>`Ton ami·e reste devant avec ${s}/100…`,
+  share:(s,ms,w,u)=>`J'ai tapé la batterie ${ms} ms ${w} : ${s}/100 sur I Will Always Click You 🥁 Cap de faire mieux ? ${u}`}
+};
+let lang = (navigator.language||'en').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+try{ const l = localStorage.getItem('iwacy-lang'); if(l==='fr'||l==='en') lang=l; }catch(e){}
+
+const $ = id => document.getElementById(id);
+const els = {stage:$('stage'),how:$('how'),drum:$('drum'),ring:$('ring'),play:$('play'),playTxt:$('playTxt'),reset:$('reset'),resetTxt:$('resetTxt'),
+ status:$('status'),card:$('card'),score:$('score'),verdict:$('verdict'),diff:$('diff'),mark:$('mark'),early:$('early'),late:$('late'),
+ copy:$('copy'),again:$('again'),best:$('best'),foot:$('foot'),lang:$('lang'),fb:$('fb'),challenge:$('challenge'),beat:$('beat')};
+
+// Challenge link: ?s=87 means a friend scored 87/100
+const BASE_URL = location.origin + location.pathname;
+let rival = null;
+try{ const s = new URLSearchParams(location.search).get('s'); if (s !== null && /^\d{1,3}$/.test(s) && +s <= 100) rival = +s; }catch(e){}
+function challengeUrl(score){ return `${BASE_URL}?s=${score}`; }
+
+const AC = window.AudioContext || window.webkitAudioContext;
+const ctx = new AC();
+let buffer = null, src = null, t0 = 0, state = 'loading', hit = null, run = 0, statusKey = 'loading', last = null;
+
+function t(){ return T[lang]; }
+function setStatus(k){ statusKey = k; els.status.textContent = k ? t()[k] : ''; }
+function getBest(){ try{ return +localStorage.getItem('iwacy-best') || 0; }catch(e){ return 0; } }
+function setBest(v){ try{ localStorage.setItem('iwacy-best', v); }catch(e){} }
+
+function render(){
+  const L = t();
+  document.documentElement.lang = lang;
+  els.lang.textContent = lang === 'fr' ? 'EN' : 'FR';
+  els.how.innerHTML = L.how;
+  els.playTxt.textContent = state === 'playing' ? L.playing : L.play;
+  els.play.disabled = !buffer || state === 'playing' || state === 'done';
+  els.resetTxt.textContent = L.reset;
+  els.early.textContent = '−0.5 s';
+  els.late.textContent = '+0.5 s';
+  els.copy.textContent = L.copy;
+  els.fb.textContent = L.fb;
+  els.challenge.hidden = rival === null;
+  if (rival !== null) els.challenge.innerHTML = L.challenge(rival);
+  els.again.textContent = L.again;
+  els.foot.textContent = L.foot;
+  setStatus(statusKey);
+  const b = getBest();
+  els.best.textContent = b ? `${L.best}: ${b}/100` : '';
+  if (last) showResult(last, false);
+}
+
+// Load + decode the song once
+fetch(AUDIO_URL).then(r => { if(!r.ok) throw 0; return r.arrayBuffer(); })
+ .then(ab => new Promise((ok, ko) => ctx.decodeAudioData(ab, ok, ko)))
+ .then(b => { buffer = b; state = 'idle'; els.play.disabled = false; setStatus('ready'); })
+ .catch(() => { state = 'error'; setStatus('err'); });
+els.play.disabled = true;
+
+function stopSong(){
+  run++;
+  if (src){ try{ src.stop(); }catch(e){} src.disconnect(); src = null; }
+  els.stage.classList.remove('playing');
+}
+
+function play(){
+  if (!buffer || state === 'playing') return;
+  stopSong();
+  ctx.resume();
+  hit = null; last = null; els.card.hidden = true;
+  src = ctx.createBufferSource();
+  src.buffer = buffer;
+  src.connect(ctx.destination);
+  t0 = ctx.currentTime + 0.08;
+  src.start(t0);
+  const my = run;
+  src.onended = () => { if (my !== run) return; els.stage.classList.remove('playing'); if (state === 'playing'){ state = 'idle'; setStatus('missed'); } else if (state === 'done'){ state = 'idle'; } render(); };
+  state = 'playing';
+  els.stage.classList.add('playing');
+  els.play.disabled = true;
+  setStatus('listen');
+  render();
+}
+
+// Position in the song (seconds) of what the player was HEARING at the moment of the tap
+function songPos(evTs){
+  const fallback = ctx.currentTime - (ctx.outputLatency || ctx.baseLatency || 0) - t0;
+  try{
+    if (ctx.getOutputTimestamp && evTs){
+      const o = ctx.getOutputTimestamp();
+      if (o.contextTime > 0 && o.performanceTime > 0){
+        const p = o.contextTime + (evTs - o.performanceTime) / 1000 - t0;
+        if (Math.abs(p - fallback) < 0.25) return p;
+      }
+    }
+  }catch(e){}
+  return fallback;
+}
+
+// Synthesized drum (kick + crash noise)
+function drumSound(){
+  const now = ctx.currentTime;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.frequency.setValueAtTime(160, now);
+  o.frequency.exponentialRampToValueAtTime(45, now + 0.18);
+  g.gain.setValueAtTime(1, now);
+  g.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+  o.connect(g).connect(ctx.destination); o.start(now); o.stop(now + 0.5);
+  const len = Math.floor(ctx.sampleRate * 0.35), nb = ctx.createBuffer(1, len, ctx.sampleRate), d = nb.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1);
+  const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), ng = ctx.createGain();
+  n.buffer = nb; f.type = 'highpass'; f.frequency.value = 1200;
+  ng.gain.setValueAtTime(0.5, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+  n.connect(f).connect(ng).connect(ctx.destination); n.start(now);
+}
+
+function tap(ev){
+  ctx.resume();
+  drumSound();
+  els.drum.classList.add('hit'); setTimeout(() => els.drum.classList.remove('hit'), 90);
+  els.ring.classList.remove('go'); void els.ring.offsetWidth; els.ring.classList.add('go');
+  if (state !== 'playing' || hit !== null) return;
+  hit = songPos(ev && ev.timeStamp);
+  state = 'done';
+  setStatus('');
+  const d = hit - TARGET;
+  const ms = Math.round(Math.abs(d) * 1000);
+  const score = Math.max(0, Math.round(100 - ms / 5));
+  last = {d, ms, score};
+  if (score > getBest()) setBest(score);
+  showResult(last, true);
+  render();
+}
+
+function showResult(r, anim){
+  const L = t();
+  const v = r.ms <= 15 ? 0 : r.ms <= 40 ? 1 : r.ms <= 80 ? 2 : r.ms <= 150 ? 3 : r.ms <= 400 ? (r.d < 0 ? 4 : 5) : 6;
+  els.score.innerHTML = '';
+  els.score.append(String(r.score));
+  const sm = document.createElement('small'); sm.textContent = '/100'; els.score.append(sm);
+  els.verdict.textContent = L.v[v];
+  els.diff.textContent = r.ms === 0 ? L.exact : `${r.ms} ${L.ms} ${r.d < 0 ? L.early : L.late}`;
+  els.beat.hidden = rival === null;
+  if (rival !== null) els.beat.textContent = r.score > rival ? L.beat(rival) : L.lost(rival);
+  const pct = 50 + Math.max(-1, Math.min(1, r.d / RANGE)) * 50;
+  els.card.hidden = false;
+  if (anim){ els.mark.style.left = '50%'; requestAnimationFrame(() => requestAnimationFrame(() => els.mark.style.left = pct + '%')); els.card.classList.remove('flash'); void els.card.offsetWidth; els.card.classList.add('flash'); }
+  else els.mark.style.left = pct + '%';
+}
+
+function reset(){
+  stopSong();
+  hit = null; last = null;
+  state = buffer ? 'idle' : state;
+  els.play.disabled = !buffer;
+  els.card.hidden = true;
+  setStatus(buffer ? 'ready' : statusKey);
+  render();
+}
+
+els.play.addEventListener('click', play);
+els.reset.addEventListener('click', reset);
+els.again.addEventListener('click', () => { reset(); play(); });
+els.drum.addEventListener('pointerdown', e => { e.preventDefault(); tap(e); });
+els.drum.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); tap(e); } });
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && !e.repeat){ e.preventDefault(); tap(e); }
+});
+els.copy.addEventListener('click', () => {
+  if (!last) return;
+  const L = t();
+  const done = () => { els.copy.textContent = L.copied; setTimeout(() => els.copy.textContent = t().copy, 1500); };
+  try{ navigator.clipboard.writeText(shareText()).then(done, () => {}); }catch(e){}
+});
+function shareText(){ const L = t(); return L.share(last.score, last.ms, last.d < 0 ? L.early : L.late, challengeUrl(last.score)); }
+// Facebook only accepts a link (no pre-filled text), so the text is copied to paste into the post.
+els.fb.addEventListener('click', () => {
+  if (!last) return;
+  const url = challengeUrl(last.score);
+  window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), 'fbshare', 'width=620,height=560');
+  try{ navigator.clipboard.writeText(shareText()).then(() => setStatus('fbHint'), () => {}); }catch(e){}
+});
+els.lang.addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; try{ localStorage.setItem('iwacy-lang', lang); }catch(e){} render(); });
+
+render();
+}
+</script>
+</body>
+</html>
